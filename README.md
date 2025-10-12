@@ -1,87 +1,84 @@
 # Welcome to React Router!
 
-A modern, production-ready template for building full-stack React applications using React Router.
+## PersonalWebsiteV3
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/remix-run/react-router-templates/tree/main/default)
+This repository contains a personal portfolio and blog-style website built with React, TypeScript, React Router v7 (file-based routes), and PrimeReact components.
 
-## Features
+The app includes a home/landing page with a gallery, a projects carousel, an experience timeline, a contact page, and per-project detail pages.
 
-- 🚀 Server-side rendering
-- ⚡️ Hot Module Replacement (HMR)
-- 📦 Asset bundling and optimization
-- 🔄 Data loading and mutations
-- 🔒 TypeScript by default
-- 🎉 TailwindCSS for styling
-- 📖 [React Router docs](https://reactrouter.com/)
+## Tech stack
+- React + TypeScript
+- React Router (file-based routes / @react-router/dev)
+- PrimeReact + PrimeIcons
+- PrimeFlex (layout utilities may be present)
+- Vite as the dev tooling
 
-## Getting Started
+## Quick start (Windows PowerShell)
 
-### Installation
+1. Install dependencies
 
-Install the dependencies:
-
-```bash
+```powershell
 npm install
 ```
 
-### Development
+2. Run the development server
 
-Start the development server with HMR:
-
-```bash
+```powershell
 npm run dev
+# open http://localhost:5173/
 ```
 
-Your application will be available at `http://localhost:5173`.
+3. Build for production
 
-## Building for Production
-
-Create a production build:
-
-```bash
+```powershell
 npm run build
 ```
 
-## Deployment
+4. Preview the production build (if available)
 
-### Docker Deployment
-
-To build and run using Docker:
-
-```bash
-docker build -t my-app .
-
-# Run the container
-docker run -p 3000:3000 my-app
+```powershell
+npm run preview
 ```
 
-The containerized application can be deployed to any platform that supports Docker, including:
+Notes: If you see a flash of the wrong theme when loading, the app uses an inline pre-hydration theme script and localStorage to persist theme preference. Keep your browser storage enabled while testing.
 
-- AWS ECS
-- Google Cloud Run
-- Azure Container Apps
-- Digital Ocean App Platform
-- Fly.io
-- Railway
+## Important files & structure
 
-### DIY Deployment
+- `app/root.tsx` — top-level layout, Menubar, theme toggle, and the <Outlet /> where routes render.
+- `app/routes.ts` — file-based route configuration used by the router codegen. It maps route paths to files under `app/routes/`.
+- `app/routes/` — route components. Notable files:
+	- `routes/home.tsx` — the home/welcome page
+	- `routes/projects.tsx` — projects listing (carousel)
+	- `routes/project.$id.tsx` — project detail route (param route). This filename must match the route config mapping for `project/:id`.
+	- `routes/experience.tsx`, `routes/blog.tsx`, `routes/contact.tsx` — other pages
+- `app/components/ProjectCard.tsx` — reusable project card used in the carousel. It uses `navigate('/project/' + id)` for Details.
+- `app/shared/projectinfo.ts` — static project metadata used by the listing and detail page.
+- `public/` — static assets (images, `Jared_Sauve_Resume.pdf`, Light.svg/Dark.svg, etc.)
 
-If you're familiar with deploying Node applications, the built-in app server is production-ready.
+## Routing notes (why param routes can fail)
 
-Make sure to deploy the output of `npm run build`
+- The route config registers a path like `project/:id` and points to a route file such as `routes/project.$id.tsx`. The filename and path in `app/routes.ts` must match the router's expectation. If the route file is missing or named differently the route will not be matched.
+- When navigating from a component use SPA navigation (`useNavigate()` or <Link/>) and make sure the path you navigate to matches the route config and filename exactly (for example `/project/jaredsauve.com`).
 
-```
-├── package.json
-├── package-lock.json (or pnpm-lock.yaml, or bun.lockb)
-├── build/
-│   ├── client/    # Static assets
-│   └── server/    # Server-side code
-```
+If you prefer the detail page under `/projects/:id` instead of `/project/:id`, rename the route in `app/routes.ts` and move/rename the file to `routes/projects.$id.tsx`, and update navigation in `ProjectCard` accordingly.
 
-## Styling
+## Troubleshooting
 
-This template comes with [Tailwind CSS](https://tailwindcss.com/) already configured for a simple default starting experience. You can use whatever CSS framework you prefer.
+- Route returns a blank page or fallback: check `app/routes.ts` and confirm the string path (e.g., `route("project/:id", "routes/project.$id.tsx")`) points to a correctly-named file under `app/routes/`.
+- Duplicate or garbled file exports: ensure each route file has a single default export component. Remove duplicate imports/exports if present.
+- Type errors for imported images: the project includes an `env.d.ts` that declares image modules. If you added images and TypeScript errors appear, confirm `.d.ts` is present and included by tsconfig.
+- Theme flash: the app writes a `theme` value to localStorage; if you clear storage, the inline pre-hydration script may set a default. Reload a few times to validate.
 
----
+## Developer notes & suggestions
 
-Built with ❤️ using React Router.
+- Centralize project data: `app/shared/projectinfo.ts` is a good single source of truth; keep it updated so both listing and detail pages remain consistent.
+- Prefer React Router's `navigate()` instead of `window.location.href` for SPA navigation.
+- If you want `/projects/:id` URLs, rename route files and update `app/routes.ts` and component navigation accordingly.
+
+## Contributing
+
+Open a PR or push changes to your branch. Keep changes small and verify via `npm run dev`.
+
+## License
+
+Personal/Private project — no license declared.

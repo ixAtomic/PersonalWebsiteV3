@@ -1,0 +1,98 @@
+{
+    "Companies": 
+    {
+        "Go Solutions": [
+            "Architected a distributed authentication service using .NET Aspire, Azure, and Docker, enabling secure access for 15,000+ users across 400 school districts in 15 states",
+            "Created automated testing solutions that increased code coverage by 80% and improved release efficiency through reduced manual testing and faster delivery cycles",
+            "Automated build pipelines with GitHub Actions to run test cases on every release, streamlining deployments and cutting release setup time from several hours to under 30 minutes",
+            "Delivered a self-service admin panel that cut developer interruptions by 25% and accelerated issue resolution times",
+            "Guided junior developers through reviews and documentation, fostering skill growth and improving team efficiency, resulting in a 5% increase in ticket releases per cycle",
+            "Authored technical documentation that boosted developer onboarding by 10%"
+        ],
+        "Pioneer State Mutual Insurance Company": [
+            "Developed a TransUnion API integration that increased processing speed by 10% and saved an estimated $7K per year by removing 7,000 monthly requests.",
+            "Led the design and development of the company’s public blog, architecting and implementing reusable frontend components with React that improved user experience and increased website traffic and engagement by 15%",
+            "Created a cross-team workflow that identified and targeted customers who could save money with an underused product, resulting in a 25% increase in the product's sales.",
+            "Collaborated with network and security teams to isolate applications into independent, diagnoseable points of failure by assigning dedicated Active Directory and SQL identities and implementing an on-premises encryption system, reducing cross-application vulnerabilities by 100% and improving incident traceability.",
+            "Implemented the backend architecture and SQL data layer for an internal agent survey system, enabling real-time analytics across 1,000+ agent submissions, which provided leadership with immediate visibility into engagement trends."
+        ]
+    },
+    "Projects": 
+    {
+        "example": {
+            "Description": "",
+            "Date range": "",
+            "Website": "",
+            "Summary": [
+
+            ],
+            "Keywords": ""
+        },
+        "jaredsauve.com": 
+        {
+            "Description": "Personal Website",
+            "Date range": "March 2024 - June 2024",
+            "Website": "https://jaredsauve.com",
+            "Summary": [
+                "Developed a personal website using React for frontend components to strengthen modern UI development skills.",
+                "Containerized and deployed a Directus CMS with Docker and Azure Container Instances, automating blog publishing workflows",
+                "Integrated n8n for dynamic content automation and hosted the domain via Cloudflare to deliver a secure, production-ready deployment at jaredsauve.com."
+            ],
+            "Keywords": "React, Docker, Azure, Directus, n8n, Cloudflare"
+        },
+        "Self Hosted Environment": {
+            "Description": "Self-Hosted Automation",
+            "Date range": "September 2025 - Present",
+            "Website": "",
+            "Summary": [
+                "Utilized a Raspberry Pi to self-host multiple applications, including n8n, PostgreSQL, and Firefly III (financial management software), and deployed them to a Cloudflare-hosted domain for secure external access and DNS management.",
+                "Deployed applications in Docker containers with persistent data volumes and automated backup workflows using n8n to ensure data reliability and recovery."
+            ],
+            "Keywords": "Raspberry Pi, Docker, n8n, PostgreSQL, Cloudflare"
+        },
+        "Scalable .NET Core Template Project": {
+            "Description": "Clean Architecture Blazor Platform",
+            "Date range": "May 2025 - August 2025",
+            "Website": "",
+            "Summary": [
+                "Developed a full-stack .NET 9 Blazor application with Clean Architecture principles, featuring WebAssembly and Server rendering, centralized API logic, and modular infrastructure.",
+                "Automated SQL Server provisioning and migrations using Docker and DbUp, and orchestrated multi-service hosting through .NET Aspire with integrated health checks",
+                "Implemented interactive MudBlazor UI components and OpenTelemetry monitoring for responsive performance and transparent system diagnostics."
+            ],
+            "Keywords": ".NET 9, MudBlazor, Docker, Aspire, SQL Server"
+        },
+        "League of Battles": {
+            "Description": "Mobile Application & Website",
+            "Date range": "November 2023 - February 2024",
+            "Website": "",
+            "Summary": [
+                "Developed a scalable Rust backend leveraging gRPC and AWS Lambda for real-time multiplayer match coordination and player event processing.",
+                "Architected asynchronous microservices using Tokio and async/await to handle concurrent game sessions with low latency and high throughput.",
+                "Designed data models and persistence layers backed by DynamoDB, enabling efficient retrieval of player profiles, match histories, and leaderboard data."
+            ],
+            "Keywords": "Rust, gRPC, AWS Lambda, DynamoDB"
+        }
+    },
+    "Education": 
+    {
+        "Georgia Institute of Technology": 
+        {
+            "Classes": [
+                {
+                    "Name": "Cognitive Science (CS 6795)",
+                    "Bullets": [
+                        "Conducted research on the effects of interface complexity on task performance, developing an experimental prototype and presenting findings through a research poster and 5-minute talk analyzing cognitive load and accuracy tradeoffs.",
+                        "Designed and evaluated a self-directed research prototype focused on usability and interaction design; authored an IEEE-formatted paper applying human factors and user-centered design principles."
+                    ]
+                },
+                {
+                    "Name": "Operating Systems (CS 6200)",
+                    "Bullets": [
+                        "Implemented task-based concurrency in C, leveraging threads and synchronization primitives to manage dynamic workloads and improve performance across parallel execution contexts.",
+                        "Extended a distributed file system in C++/C with task-based concurrency mechanisms, enabling scalable execution and efficient resource utilization across networked nodes."
+                    ]
+                }
+            ]
+        }
+    }
+}

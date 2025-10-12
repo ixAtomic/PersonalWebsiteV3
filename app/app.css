@@ -13,3 +13,29 @@ body {
     color-scheme: dark;
   }
 }
+
+#experience-timeline .p-timeline-event-opposite {
+  text-align: left !important;
+  text-wrap: nowrap;
+}
+
+/* Center the Menubar model items while keeping start and end slots at the edges */
+.app-menubar .p-menubar-start,
+.app-menubar .p-menubar-end {
+  display: flex;
+  align-items: center;
+}
+
+.app-menubar .p-menubar-root-list {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+/* Ensure start and end do not push the menu off-center */
+.app-menubar .p-menubar-start {
+  margin-right: auto;
+}
+.app-menubar .p-menubar-end {
+  margin-left: auto;
+}
