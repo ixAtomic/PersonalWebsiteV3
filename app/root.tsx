@@ -25,7 +25,6 @@ import { useState } from "react";
 import { Button } from "primereact/button";
 
 export const links = () => [
-  { rel: "stylesheet", href: "/styles.css" },
   { rel: "preconnect", href: "https://fonts.googleapis.com" },
   {
     rel: "preconnect",

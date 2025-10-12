@@ -36,7 +36,6 @@ export default function Projects() {
             </div>
           )}
         </Dialog>
-        <Carousel value={projectInfo} itemTemplate={itemTemplate} numVisible={3} numScroll={1} className="p-shadow-2" responsiveOptions={responsiveOptions} circular />
     </>
   );
 }
