@@ -39,3 +39,29 @@ body {
 .app-menubar .p-menubar-end {
   margin-left: auto;
 }
+
+.project-carousel {
+  border-radius: 1.5rem;
+  background-color: var(--surface-card);
+  box-shadow: 0 12px 30px -12px rgba(15, 23, 42, 0.35);
+}
+
+.project-carousel .p-carousel-content {
+  padding-inline: 0.75rem;
+}
+
+.project-carousel .p-carousel-indicators {
+  gap: 0.5rem;
+  padding-top: 1rem;
+}
+
+@media (max-width: 640px) {
+  .app-menubar {
+    padding-inline: 0.5rem !important;
+  }
+
+  .project-carousel .p-carousel-prev,
+  .project-carousel .p-carousel-next {
+    display: none;
+  }
+}

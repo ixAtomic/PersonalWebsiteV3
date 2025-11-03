@@ -22,20 +22,51 @@ export default function Projects() {
   ];
 
   return (
-    <>
-        <Carousel value={projectInfo} itemTemplate={itemTemplate} numVisible={3} numScroll={1} className="p-shadow-2" responsiveOptions={responsiveOptions} circular />
+    <section className="space-y-6">
+      <header className="space-y-2 text-center">
+        <h1 className="text-3xl font-semibold sm:text-4xl">Featured Projects</h1>
+        <p className="mx-auto max-w-2xl text-sm text-gray-600 dark:text-gray-300 sm:text-base">
+          Explore a curated collection of applications, automation, and tooling that highlight my experience building resilient
+          products.
+        </p>
+      </header>
 
-        <Dialog header={selected?.title ?? 'Project'} visible={visible} style={{ width: '50vw' }} onHide={() => setVisible(false)} maximizable>
-          {selected && (
-            <div>
-              <p className="p-mb-3">{selected.desc}</p>
-              <div className="p-d-flex p-flex-wrap p-gap-2 p-mb-3">
-                {selected.tech.map((t: string) => <Button key={t} label={t} className="p-button-text" />)}
-              </div>
-              {selected.url && <Button label="Open" icon="pi pi-external-link" onClick={() => window.open(selected.url, '_blank')} />}
+      <Carousel
+        value={projectInfo}
+        itemTemplate={itemTemplate}
+        numVisible={3}
+        numScroll={1}
+        className="project-carousel"
+        responsiveOptions={responsiveOptions}
+        circular
+        showIndicators
+        pt={{
+          content: { className: 'py-4' },
+        }}
+      />
+
+      <Dialog
+        header={selected?.title ?? 'Project'}
+        visible={visible}
+        className="w-full max-w-2xl"
+        onHide={() => setVisible(false)}
+        maximizable
+        breakpoints={{ '960px': '75vw', '640px': '95vw' }}
+      >
+        {selected && (
+          <div className="space-y-4">
+            <p>{selected.desc}</p>
+            <div className="flex flex-wrap gap-2">
+              {selected.tech.map((t: string) => (
+                <Button key={t} label={t} className="p-button-text" />
+              ))}
             </div>
-          )}
-        </Dialog>
-    </>
+            {selected.url && (
+              <Button label="Open" icon="pi pi-external-link" onClick={() => window.open(selected.url, '_blank')} />
+            )}
+          </div>
+        )}
+      </Dialog>
+    </section>
   );
 }
