@@ -3,27 +3,24 @@ import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "vite";
 import tsconfigPaths from "vite-tsconfig-paths";
 
-// Some PrimeReact packages export both ESM and CJS files and the dev build
-// can sometimes resolve a directory import (like 'primereact/api') which
-// causes Node ESM resolution problems during the router dev/build step.
-// Map the directory import to the explicit CJS entry to avoid the error.
+// Help Vite resolve PrimeReact's mixed module format by always pointing
+// directory imports at the ESM entry. This avoids the "exports is not defined"
+// crash during dev/SSR builds.
 export default defineConfig({
   plugins: [tailwindcss(), reactRouter(), tsconfigPaths()],
   resolve: {
     alias: [
-      { find: 'primereact/api', replacement: 'primereact/api/api.cjs.js' },
-      // Sometimes imports target the directory or index — map those too
-      { find: 'primereact/api/index', replacement: 'primereact/api/api.cjs.js' },
-      { find: /^primereact\/api(.*)/, replacement: 'primereact/api/api.cjs.js' }
+      { find: "primereact/api", replacement: "primereact/api/api.esm.js" },
+      { find: "primereact/api/index", replacement: "primereact/api/api.esm.js" },
+      { find: /^primereact\/api(.*)/, replacement: "primereact/api/api.esm.js" }
     ]
-  }
-  ,
+  },
   optimizeDeps: {
-    include: ['primereact', 'primeicons']
+    include: ["primereact"],
+    exclude: ["chart.js/auto", "quill"]
   },
   ssr: {
-    // Ensure primereact is bundled for SSR rather than externalized which
-    // can cause resolution of directory imports during the SSR build step.
-    noExternal: ['primereact', 'primeicons']
+    noExternal: ["primereact"],
+    external: ["chart.js/auto", "quill"]
   }
 });
