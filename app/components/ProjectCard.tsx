@@ -18,7 +18,7 @@ export default function ProjectCard({ project }: { project: Project }) {
             style: { flexGrow: 1 }
         },
         footer: {
-            style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center' }
+            className: 'flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between'
         }
     }
 
@@ -35,9 +35,15 @@ export default function ProjectCard({ project }: { project: Project }) {
     );
 
     return (
-        <Card title={project.title} pt={options} subTitle={project.date} footer={footer} className="h-full m-3 flex">
-            <p className="mb-3 text-sm">{project.desc}</p>
-            <div className="flex flex-wrap gap-2 mb-3">
+        <Card
+            title={project.title}
+            pt={options}
+            subTitle={project.date}
+            footer={footer}
+            className="m-2 flex h-full flex-col gap-4 rounded-2xl shadow-sm"
+        >
+            <p className="text-sm leading-relaxed md:text-base">{project.desc}</p>
+            <div className="flex flex-wrap gap-2">
                 {project.tech.map((t: string) => (
                 <Tag key={t} value={t} />
                 ))}
